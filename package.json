@@ -15,14 +15,21 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./styles.css": "./dist/styles.css"
+    "./styles.css": "./dist/styles.css",
+    "./dist/styles.css": "./dist/styles.css"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jofran2001/FrencherUI.git"
+  },
+  "homepage": "https://frencher-ui.vercel.app/",
   "scripts": {
     "dev": "vite",
     "build:lib": "tsup src/index.ts --format cjs,esm --dts --clean && tailwindcss -i ./src/index.css -o ./dist/styles.css --minify",
     "build:web": "vite build --outDir dist-web",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build:lib"
   },
   "keywords": [
     "react",
@@ -33,7 +40,7 @@
     "tailwindcss",
     "ui-library"
   ],
-  "author": "",
+  "author": "João Pedro França",
   "license": "MIT",
   "dependencies": {
     "clsx": "^2.1.1",
